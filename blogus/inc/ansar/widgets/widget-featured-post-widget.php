@@ -83,13 +83,13 @@ class featured_post_Widget extends WP_Widget {
 						</div>
 					<?php } ?>	
 				<?php $i++; endwhile; ?>
+				</div>
 			<?php 
 				else :
 
 				    echo "No Post Found";
 
 				endif; ?>
-				</div>
 			</div>
         </div>
 		<?php
