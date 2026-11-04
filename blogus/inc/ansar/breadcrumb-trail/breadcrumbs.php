@@ -737,10 +737,10 @@ class Breadcrumb_Trail {
 
         // Add the author's display name to the trail end.
         if ( is_paged() )
-            $this->items[] = sprintf( '<a href="%s">%s</a>', esc_url( get_author_posts_url( $user_id ) ), get_the_author_meta( 'display_name', $user_id ) );
+            $this->items[] = sprintf( '<a href="%s">%s</a>', esc_url( get_author_posts_url( $user_id ) ), esc_html( get_the_author_meta( 'display_name', $user_id ) ) );
 
         elseif ( true === $this->args['show_title'] )
-            $this->items[] = get_the_author_meta( 'display_name', $user_id );
+            $this->items[] = esc_html( get_the_author_meta( 'display_name', $user_id ) );
     }
 
     /**
@@ -1181,7 +1181,7 @@ class Breadcrumb_Trail {
             $term = get_term( $term_id, $taxonomy );
 
             // Add the formatted term link to the array of parent terms.
-            $parents[] = sprintf( '<a href="%s">%s</a>', esc_url( get_term_link( $term, $taxonomy ) ), $term->name );
+            $parents[] = sprintf( '<a href="%s">%s</a>', esc_url( get_term_link( $term, $taxonomy ) ), esc_html( $term->name ) );
 
             // Set the parent term's parent as the parent ID.
             $term_id = $term->parent;

@@ -53,7 +53,7 @@ function blogus_add_post_schema() {
     ];
 
     echo '<script type="application/ld+json">' .
-         wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) .
-         '</script>';
+        wp_json_encode( $schema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE ) .
+        '</script>';
 }
 add_action( 'wp_head', 'blogus_add_post_schema' );

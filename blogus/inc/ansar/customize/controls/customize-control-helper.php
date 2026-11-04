@@ -213,12 +213,12 @@ class Blogus_Radio_Image_Control extends WP_Customize_Control {
                 <?php foreach ( $this->choices as $value => $label ) : ?>
                     <input class="image-select" type="radio" value="<?php echo esc_attr( $value ); ?>" id="<?php echo $this->id . $value; ?>" name="<?php echo esc_attr( $name ); ?>" <?php $this->link(); checked( $this->value(), $value ); ?>>
                         <label for="<?php echo $this->id . $value; ?>">
-                            <img src="<?php echo esc_html( $label ); ?>" alt="<?php echo esc_attr( $value ); ?>" title="<?php echo esc_attr( $value ); ?>">
+                            <img src="<?php echo esc_url( $label ); ?>" alt="<?php echo esc_attr( $value ); ?>" title="<?php echo esc_attr( $value ); ?>">
                         </label>
                     </input>
                 <?php endforeach; ?>
             </div>
-            <script>jQuery(document).ready(function($) { $( '[id="input_<?php echo $this->id; ?>"]' ).buttonset(); });</script>
+            <script>jQuery(document).ready(function($) { $( '[id="input_<?php echo esc_js( $this->id ); ?>"]' ).buttonset(); });</script>
             <?php
         }
     }

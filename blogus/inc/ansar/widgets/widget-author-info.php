@@ -1,4 +1,5 @@
-<?php add_action('admin_enqueue_scripts', 'blogus_author_widget_scripts');
+<?php 
+add_action('admin_enqueue_scripts', 'blogus_author_widget_scripts');
 
 function blogus_author_widget_scripts() {    
 
@@ -41,11 +42,11 @@ class blogus_author_info extends WP_Widget {
             $blogus_btnone_target = '_blank';
         endif;
         if (!empty($instance['title'])){
-            echo $args['before_title'] . $instance['title'] . $args['after_title']; 
+            echo $args['before_title'] . esc_html( apply_filters( 'widget_title', $instance['title'] ) ) . $args['after_title'];
         } ?>      
         <div class="bs-author text-center">
             <?php if( !empty($instance['image_uri']) ){ ?> 
-                <img class="rounded-circle" src="<?php echo esc_url($instance['image_uri']); ?>" alt="<?php echo apply_filters('widget_title', $instance['name']); ?>" />
+                <img class="rounded-circle" src="<?php echo esc_url($instance['image_uri']); ?>" alt="<?php echo esc_attr( apply_filters('widget_title', $instance['name']) ); ?>" />
             <?php } ?>
             <h4><?php echo esc_html($instance['name']); ?></h4>
             <p><?php echo esc_html($instance['desc']); ?></p>
@@ -127,10 +128,10 @@ class blogus_author_info extends WP_Widget {
             <label for="<?php echo esc_attr($this->get_field_id('image_uri')); ?>"><?php esc_html_e('Author Image', 'blogus'); ?></label><br/>
             <?php
             if ( !empty($instance['image_uri']) ) :
-                echo '<img class="custom_media_image_team" src="' . $instance['image_uri'] . '" style="margin:0;padding:0;max-width:100px;float:left;display:inline-block" alt="'.__( 'Uploaded image', 'blogus' ).'" /><br />';
+                echo '<img class="custom_media_image_team" src="' . esc_url( $instance['image_uri'] ) . '" style="margin:0;padding:0;max-width:100px;float:left;display:inline-block" alt="'. esc_attr__( 'Uploaded image', 'blogus' ).'" /><br />';
             endif;
             ?>
-            <input type="text" class="widefat custom_media_url_team" name="<?php echo esc_attr($this->get_field_name('image_uri')); ?>" id="<?php echo esc_attr($this->get_field_id('image_uri')); ?>" value="<?php if( !empty($instance['image_uri']) ): echo $instance['image_uri']; endif; ?>" style="margin-top:5px;">
+            <input type="text" class="widefat custom_media_url_team" name="<?php echo esc_attr($this->get_field_name('image_uri')); ?>" id="<?php echo esc_attr($this->get_field_id('image_uri')); ?>" value="<?php if( !empty($instance['image_uri']) ): echo esc_url( $instance['image_uri'] ); endif; ?>" style="margin-top:5px;">
             <input type="button" class="button button-primary custom_media_button_team" id="custom_media_button_team" name="<?php echo esc_attr($this->get_field_name('image_uri')); ?>" value="<?php esc_attr_e('Upload Image','blogus'); ?>" style="margin-top:5px;">
         </p>
 

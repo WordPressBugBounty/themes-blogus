@@ -56,7 +56,7 @@ class featured_post_Widget extends WP_Widget {
 								<a href="<?php echo get_permalink($postID); ?>" class="link-div"></a>
 							</div>
 							<div class="inner py-4 px-4">
-				                <h4 class="title"><a title="<?php echo get_the_title( $postID ); ?>" href="<?php echo get_permalink($postID); ?>"><?php echo get_the_title( $postID ); ?></a></h4>
+								<h4 class="title"><a title="<?php echo esc_attr( get_the_title( $postID ) ); ?>" href="<?php echo esc_url( get_permalink( $postID ) ); ?>"><?php echo esc_html( get_the_title( $postID ) ); ?></a></h4>
 								<div class="bs-blog-meta mb-0">
 									<?php blogus_date_content(); ?>
 								</div>
@@ -67,7 +67,7 @@ class featured_post_Widget extends WP_Widget {
 						<div class="small-post">
 							<div class="small-post-content">
 								<!-- small-post-content -->
-								<h5 class="title"><a title="<?php echo get_the_title( $postID ); ?>" href="<?php echo get_permalink($postID); ?>"><?php echo get_the_title( $postID ); ?></a></h5>
+								<h5 class="title"><a title="<?php echo esc_attr( get_the_title( $postID ) ); ?>" href="<?php echo esc_url( get_permalink( $postID ) ); ?>"><?php echo esc_html( get_the_title( $postID ) ); ?></a></h5>
 								<!-- // title_small_post -->
 								<div class="bs-blog-meta">
 									<?php blogus_date_content(); ?>
