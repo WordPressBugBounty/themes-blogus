@@ -112,6 +112,7 @@ function blogus_admin_scripts() {
             'ajax_url'      => admin_url( 'admin-ajax.php' ),
             'install_nonce' => wp_create_nonce( 'blogus_install_plugin_nonce' ),
             'can_install'   => current_user_can( 'install_plugins' ),
+			'dismiss_nonce' => wp_create_nonce( 'blogus_dismiss_notice_nonce' ),
         )
     );
     wp_enqueue_style('blogus-admin-style-css', get_template_directory_uri() . '/css/customizer-controls.css');

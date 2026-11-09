@@ -3,12 +3,19 @@
  * AJAX handler to store the state of dismissible notices.
  */
 function blogus_ajax_notice_handler() {
+        if ( ! current_user_can( 'edit_theme_options' ) ) {
+            wp_send_json_error( array( 'message' => esc_html__( 'Unauthorized', 'blogus' ) ), 403 );
+        }
+        check_ajax_referer( 'blogus_dismiss_notice_nonce', 'security' );
+
     if ( isset( $_POST['type'] ) ) {
         // Pick up the notice "type" - passed via jQuery (the "data-notice" attribute on the notice)
         $type = sanitize_text_field( wp_unslash( $_POST['type'] ) );
         // Store it in the options table
         update_option( 'dismissed-' . $type, TRUE );
+        wp_send_json_success();
     }
+    wp_send_json_error( array( 'message' => esc_html__( 'Missing type', 'blogus' ) ), 400 );
 }
 
 add_action( 'wp_ajax_blogus_dismissed_notice_handler', 'blogus_ajax_notice_handler' );

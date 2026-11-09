@@ -29,6 +29,7 @@ $(document).on('click', '.notice-get-started-class .notice-dismiss', function ()
   $.post(ajaxurl, {
     action: 'blogus_dismissed_notice_handler',
     type: type,
+    security: blogus_ajax_object.dismiss_nonce,
   });
 });
 })(jQuery);

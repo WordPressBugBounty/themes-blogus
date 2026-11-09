@@ -73,12 +73,16 @@ if (!function_exists('blogus_save_taxonomy_color_class_meta')) :
     function blogus_save_taxonomy_color_class_meta($term_id)
     {
         if (isset($_POST['term_meta'])) {
+            $allowed = array( 'category-color-1', 'category-color-2', 'category-color-3', 'category-color-4' );
             $t_id = $term_id;
-            $term_meta = get_option("category_color_$t_id");
+            $term_meta = (array) get_option("category_color_$t_id");
             $cat_keys = array_keys($_POST['term_meta']);
             foreach ($cat_keys as $key) {
                 if (isset ($_POST['term_meta'][$key])) {
-                    $term_meta[$key] = $_POST['term_meta'][$key];
+                    $val = sanitize_key( $_POST['term_meta'][$key] );
+                    if ( in_array( $val, $allowed, true ) ) {
+                        $term_meta[ sanitize_key( $key ) ] = $val;
+                    }
                 }
             }
             // Save the option array.
