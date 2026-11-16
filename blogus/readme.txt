@@ -4,8 +4,8 @@ Author: Themeansar
 Requires PHP: 7.4
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 3.2.2
-Version: 3.2.2
+Stable tag: 3.2.3
+Version: 3.2.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: one-column, two-columns ,right-sidebar, flexible-header, custom-background, custom-header, custom-menu, editor-style, featured-images, footer-widgets,  theme-options, threaded-comments, rtl-language-support, translation-ready, full-width-template, custom-logo, blog, news
@@ -821,3 +821,7 @@ Added Page Title For Woocommerce.
 = Version 3.2.2
 * Improved security for the admin notice dismiss handler.
 * Improved input validation for category color settings.
+
+= Version 3.2.3
+* Improved Author Info widget media uploader with image removal support.
+* Fixed PHP 8.1+ warnings and deprecated notices in Author Info widget.
