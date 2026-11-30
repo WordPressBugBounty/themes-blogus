@@ -87,13 +87,13 @@ function blogus_customize_options() {
 	 * Define the Padding and Border Radius Configuration
 	 * Structure: 'Selector' => array( array( 'key' => 'mod_id', 'property' => 'css-property', 'default' => '' ) ),
 	 */
-	$cssValue = array(
+	$dimensionValue = array(
 		'.bs-default .site-logo a.navbar-brand' => array(
 			array('key' => 'blogus_logo_margin', 'property' => 'margin')
 		),
 	);
 	
-	foreach ( $cssValue as $selector => $properties ) {
+	foreach ( $dimensionValue as $selector => $properties ) {
 		
 		// Loop through each dimension setting for this selector
 		foreach ( $properties as $settings ) {
@@ -123,6 +123,10 @@ function blogus_customize_options() {
 
 		'.bs-default .site-logo a.navbar-brand' => array(
 			array( 'key' => 'side_main_logo_width', 'property' => 'width', 'media_query' => true, ),
+		),
+		'footer .footer-logo img' => array(
+			array( 'key' => 'blogus_footer_logo_width', 'property' => 'width', 'media_query' => true, ),
+			array( 'key' => 'blogus_footer_logo_height', 'property' => 'height', 'media_query' => true, ),
 		),
 	);
 	

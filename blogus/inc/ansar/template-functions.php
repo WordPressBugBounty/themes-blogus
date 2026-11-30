@@ -178,18 +178,6 @@ function blogus_hide_shop_page_title( $title ) {
     return $title;
 }
 
-function blogus_footer_logo_size() {
-    $blogus_footer_logo_width = get_theme_mod('blogus_footer_logo_width','210');
-    $blogus_footer_logo_height = get_theme_mod('blogus_footer_logo_height','70'); ?>
-    <style>
-        footer .footer-logo img{
-            width: <?php echo esc_attr($blogus_footer_logo_width); ?>px;
-            height: <?php echo esc_attr($blogus_footer_logo_height); ?>px;
-        } 
-    </style>
-<?php } 
-add_action('wp_footer','blogus_footer_logo_size');
-
 function blogus_social_share_post($post) {
 
     $single_show_share_icon = esc_attr(get_theme_mod('single_show_share_icon',true));

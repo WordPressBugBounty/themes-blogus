@@ -906,37 +906,33 @@ $wp_customize->add_control(
 );
 
 //========== Footer Options ===============//
-$wp_customize->add_setting('blogus_footer_logo_width',
-    array(
-        'default'           => 210,
-        'capability'        => 'edit_theme_options',
-        'transport'         => 'postMessage',
-        'sanitize_callback' => 'sanitize_text_field',
-    )
-);
-$wp_customize->add_control('blogus_footer_logo_width',
-    array(
-        'label'    => esc_html__('Logo Width', 'blogus'),
-        'section'  => 'footer_options',
-        'type'     => 'number',
-    )
-);
+// Width
+$wp_customize->add_setting('blogus_footer_logo_width', array(
+    'default' => $blogus_default['blogus_footer_logo_width'],
+    'transport'         => 'postMessage',
+    'sanitize_callback' => 'blogus_sanitize_range',
+));
+$wp_customize->add_control(new Blogus_Range_Control( $wp_customize, 'blogus_footer_logo_width', array(
+    'label'       => esc_html__('Logo Width', 'blogus'),
+    'section'     => 'footer_options',
+    'media_query' => true,
+    'size_unit'   => array( 'px', '%', 'em', 'rem' ),
+    'input_attr'  => array('min'  => 0,'max'  => 400,'step' => 1,),
+)));
 
-$wp_customize->add_setting('blogus_footer_logo_height',
-    array(
-        'default'           => 70,
-        'capability'        => 'edit_theme_options',
-        'transport'         => 'postMessage',
-        'sanitize_callback' => 'sanitize_text_field',
-    )
-);
-$wp_customize->add_control('blogus_footer_logo_height',
-    array(
-        'label'    => esc_html__('Logo Height', 'blogus'),
-        'section'  => 'footer_options',
-        'type'     => 'number',
-    )
-);
+// Height
+$wp_customize->add_setting('blogus_footer_logo_height', array(
+    'default' => $blogus_default['blogus_footer_logo_height'],
+    'transport'         => 'postMessage',
+    'sanitize_callback' => 'blogus_sanitize_range',
+));
+$wp_customize->add_control(new Blogus_Range_Control( $wp_customize, 'blogus_footer_logo_height', array(
+    'label'       => esc_html__('Logo Height', 'blogus'),
+    'section'     => 'footer_options',
+    'media_query' => true,
+    'size_unit'   => array( 'px', '%', 'em', 'rem' ),
+    'input_attr'  => array('min'  => 0,'max'  => 400,'step' => 1,),
+)));
 
 //Footer Background image
 $wp_customize->add_setting( 
