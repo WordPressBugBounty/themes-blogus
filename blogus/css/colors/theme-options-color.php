@@ -119,6 +119,17 @@ function blogus_customize_options() {
 	
 	$blogus_custom_css .= '[displayON=""] { display: none !important;}';
 
+	$blogus_footer_widget_background = get_theme_mod( 'blogus_footer_widget_background' );
+	$blogus_footer_overlay_color     = get_theme_mod( 'blogus_footer_overlay_color' );
+
+	if( ! empty($blogus_footer_widget_background)) {
+		$blogus_custom_css .= 'footer.footer.back-img {	background-image: url("' . esc_url($blogus_footer_widget_background) . '");}';
+		$blogus_custom_css .= 'footer.footer .overlay { background: #0f1012bf; }';
+	}
+	if( ! empty($blogus_footer_overlay_color)) {
+		$blogus_custom_css .= 'footer.footer .overlay {	background:' . esc_attr($blogus_footer_overlay_color) . ';}';
+	}
+
 	$rangeValue = array(
 
 		'.bs-default .site-logo a.navbar-brand' => array(
