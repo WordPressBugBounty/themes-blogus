@@ -4,8 +4,8 @@ Theme URI: https://themeansar.com/free-themes/blogus-free-blog-wordpress-theme/
 Author: Themeansar
 Author URI: https://themeansar.com
 Description: Blogus is a fast, clean, modern-looking Best Responsive News Magazine WordPress theme. The theme is fully widgetized, so users can manage the content by using easy to use widgets. Blogus is suitable for dynamic news, newspapers, magazine, publishers, blogs, editors, online and gaming magazines, newsportals,personal blogs, newspaper, publishing or review siteand any creative website. Blogus is SEO friendly, WPML,Gutenberg, translation and RTL ready. Live preview : https://demos.themeansar.com/blogus-demos/ and documentation at https://docs.themeansar.com/docs/blogus/
-Version: 3.2.6
-Tested up to: 7.1
+Version: 3.2.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires at least: 6.0
 Tags: two-columns, three-columns, left-sidebar, right-sidebar, translation-ready, custom-background, custom-logo, featured-images, footer-widgets, full-width-template, blog, e-commerce, entertainment
@@ -513,14 +513,16 @@ blockquote {
 }
 
 blockquote::before {
-	content: "\f10d";
+	content: "\f205";
 	display: table;
 	float: right;
-	font-family: 'Font Awesome 5 Free';
+	font-family: 'dashicons';
 	font-size: 28px;
 	margin-top: -10px;
 	font-weight: 900;
 	width: 6%;
+	transform: scaleX(-1);
+    text-align: end;
 }
 
 blockquote p {
@@ -2358,7 +2360,9 @@ html {
 	content: "\f07c";
 }
 .tag-links:before {
-	content: "\f02c";
+	content: "\f323";
+	font-family: 'dashicons';
+	font-size: 13px;
 }
 .bs-author-pic img {
 	width: 80px;
@@ -2682,8 +2686,8 @@ html {
 	display: inline-block;
 }
 .bs-page-breadcrumb>li+li:before {
-	content: "\f178";
-	font-family: 'Font Awesome 5 Free';
+	content: "\f345";
+    font-family: 'dashicons';
 	padding: 0 5px;
 }
 .bs-breadcrumb-section .bs-blog-category {
