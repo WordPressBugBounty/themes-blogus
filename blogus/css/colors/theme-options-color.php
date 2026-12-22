@@ -7,7 +7,6 @@ function theme_options_color() {
 	/*=================== Slider Overlay Color ===================*/
 	$blogus_slider_overlay_color = get_theme_mod('blogus_slider_overlay_color','#00000099');
 	$blogus_slider_overlay_text_color = get_theme_mod('blogus_slider_overlay_text_color','');
-	$blogus_slider_title_font_size = get_theme_mod('blogus_slider_title_font_size',45);
 
 	?>
 <style type="text/css">
@@ -31,11 +30,6 @@ body.dark .site-title a, body.dark .site-description{
 .bs-slide .inner .title a{
 	color: <?php echo esc_attr($blogus_slider_overlay_text_color); ?>;
 }
-
-.bs-slide .inner .title{
-	font-size: <?php echo esc_attr($blogus_slider_title_font_size); ?>px;
-
-}
 footer .bs-footer-copyright p, footer .bs-footer-copyright a {
 	color: <?php echo esc_attr(blogus_get_option('blogus_footer_copy_text')); ?>;
 }
@@ -45,16 +39,6 @@ footer .bs-footer-copyright .bs-footer-overlay-copyright{
 
 footer .bs-widget p, .site-title-footer a, .site-title-footer a:hover, .site-description-footer, .site-description-footer:hover, footer .bs-widget h6, footer .mg_contact_widget .bs-widget h6, footer .bs-widget ul li a {
 	color: <?php echo esc_attr(blogus_get_option('blogus_footer_text_color')); ?>;
-}
-@media (max-width: 991px){
-	.bs-slide .inner .title{
-		font-size: 2.5em;
-	}
-}
-@media (max-width: 640px){
-	.bs-slide .inner .title{
-		font-size: 1.5em;
-	}
 }
 </style>
 <?php } 
@@ -133,11 +117,14 @@ function blogus_customize_options() {
 	$rangeValue = array(
 
 		'.bs-default .site-logo a.navbar-brand' => array(
-			array( 'key' => 'side_main_logo_width', 'property' => 'width', 'media_query' => true, ),
+			array( 'key' => 'side_main_logo_width', 'property' => 'width'),
+		),
+		'.bs-slide .inner .title' => array(
+			array( 'key' => 'blogus_slider_title_font_size', 'property' => 'font-size'),
 		),
 		'footer .footer-logo img' => array(
-			array( 'key' => 'blogus_footer_logo_width', 'property' => 'width', 'media_query' => true, ),
-			array( 'key' => 'blogus_footer_logo_height', 'property' => 'height', 'media_query' => true, ),
+			array( 'key' => 'blogus_footer_logo_width', 'property' => 'width'),
+			array( 'key' => 'blogus_footer_logo_height', 'property' => 'height'),
 		),
 	);
 	

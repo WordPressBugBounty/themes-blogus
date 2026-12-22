@@ -100,23 +100,6 @@
 		} );
 	} );
 	
-	// Footer logo width.
-	wp.customize( 'blogus_footer_logo_width', function( value ) {
-		value.bind( function( newVal ) {
-			$( 'footer .footer-logo img' ).css( {
-				'width': newVal+'px',
-			} );
-		} );
-	} );
-	
-	// Footer logo Height.
-	wp.customize( 'blogus_footer_logo_height', function( value ) {
-		value.bind( function( newVal ) {
-			$( 'footer .footer-logo img' ).css( {
-				'height': newVal+'px',
-			} );
-		} );
-	} );
 	// Footer Background Image
 	wp.customize( 'blogus_footer_widget_background', function( value ) {
 		value.bind( function( newVal ) {
@@ -189,13 +172,6 @@
 			$('.bs_upscr i').addClass(newVal);
 		});
 	});
-	// wp.customize( 'header_textcolor_dark_layout', function( value ) {
-	// 	value.bind( function( newVal ) {
-	// 		$( 'body.dark .site-title a, body.dark .site-description' ).css( {
-	// 			'color': newVal,
-	// 		} );
-	// 	} );
-	// } );
 
 	// Featured Links Background overlay Image.
 	wp.customize( 'fatured_post_image_one', function( value ) {
@@ -269,7 +245,6 @@
 	customizePreviewStyle('blogus_slider_overlay_text_color', '.bs-slide .inner .title a', 'color', '');
 	customizePreviewStyle('blogus_footer_copy_bg', 'footer .bs-footer-copyright .bs-footer-overlay-copyright', 'background-color','');
 	customizePreviewStyle('blogus_footer_copy_text', 'footer .bs-footer-copyright p, footer .bs-footer-copyright a', 'color','');
-	customizePreviewStyle('blogus_slider_title_font_size', '.homemain .bs-slide .inner .title', 'font-size','px');
 	customizePreviewStyle('primary_menu_bg_color', 'header.bs-default .navbar-collapse ul, .navbar-wp .dropdown-menu > li > a:hover, .navbar-wp .dropdown-menu > li > a:focus', 'background', '');
 
 	/**
@@ -467,6 +442,7 @@
     range_live_load( 'side_main_logo_width', '.bs-default .site-logo a.navbar-brand', [ 'width' ] );
     range_live_load( 'blogus_footer_logo_width', 'footer .footer-logo img', [ 'width' ] );
     range_live_load( 'blogus_footer_logo_height', 'footer .footer-logo img', [ 'height' ] );
+    range_live_load( 'blogus_slider_title_font_size', '.bs-slide .inner .title', [ 'font-size' ] );
 
 
 } )( jQuery );

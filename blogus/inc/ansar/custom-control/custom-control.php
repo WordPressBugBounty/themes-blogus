@@ -13,7 +13,7 @@ function blogus_register_custom_controls( $wp_customize ) {
     require_once  get_template_directory() . '/inc/ansar/custom-control/button-group/button_group_class.php';
     require_once  get_template_directory() . '/inc/ansar/custom-control/range/class-range.php';
 
-    $wp_customize->register_control_type( 'blogus_Toggle_Control' );
+    $wp_customize->register_control_type( 'Blogus_Toggle_Control' );
 
     $wp_customize->register_control_type( 'Dimension_Custom_Control' );
     

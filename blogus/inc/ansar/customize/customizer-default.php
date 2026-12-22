@@ -91,6 +91,7 @@ function blogus_get_default_theme_options() {
     $defaults['side_main_logo_width'] = wp_json_encode( array( 'desktop' =>'250', 'tablet' => '200','mobile'  => '150', 'desktop_unit' => 'px', 'tablet_unit' => 'px',  'mobile_unit'  => 'px',) );
     $defaults['blogus_footer_logo_width'] = wp_json_encode( array( 'desktop' =>'210', 'tablet' => '210','mobile'  => '210', 'desktop_unit' => 'px', 'tablet_unit' => 'px',  'mobile_unit'  => 'px',) );
     $defaults['blogus_footer_logo_height'] = wp_json_encode( array( 'desktop' =>'70', 'tablet' => '70','mobile'  => '70', 'desktop_unit' => 'px', 'tablet_unit' => 'px',  'mobile_unit'  => 'px',) );
+    $defaults['blogus_slider_title_font_size'] = wp_json_encode( array( 'desktop' =>'45', 'tablet' => '40','mobile'  => '26', 'desktop_unit' => 'px', 'tablet_unit' => 'px',  'mobile_unit'  => 'px',) );
 
     // filter.
     $defaults = apply_filters('blogus_filter_default_theme_options', $defaults);

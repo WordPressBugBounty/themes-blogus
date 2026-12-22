@@ -96,7 +96,7 @@ $wp_customize->add_setting('slider_overlay_enable',
         'sanitize_callback' => 'blogus_sanitize_checkbox',
     )
 );
-$wp_customize->add_control(new blogus_Toggle_Control( $wp_customize, 'slider_overlay_enable', 
+$wp_customize->add_control(new Blogus_Toggle_Control( $wp_customize, 'slider_overlay_enable', 
     array(
         'label' => esc_html__('Hide / Show Slider Overlay', 'blogus'),
         'type' => 'toggle',
@@ -124,21 +124,18 @@ $wp_customize->add_control( 'blogus_slider_overlay_text_color', array(
     'section' => 'frontpage_main_banner_section_settings')
 );
 
-$wp_customize->add_setting('blogus_slider_title_font_size',
-    array(
-        'default'           => 45,
-        'capability'        => 'edit_theme_options',
-        'sanitize_callback' => 'absint',
-        'transport' => 'postMessage',
-    )
-);
-$wp_customize->add_control('blogus_slider_title_font_size',
-    array(
-        'label'    => esc_html__('Slider title font Size', 'blogus'),
-        'section'  => 'frontpage_main_banner_section_settings',
-        'type'     => 'number',
-    )
-);
+$wp_customize->add_setting('blogus_slider_title_font_size', array(
+    'default' => $blogus_default['blogus_slider_title_font_size'],
+    'transport'         => 'postMessage',
+    'sanitize_callback' => 'blogus_sanitize_range',
+));
+$wp_customize->add_control(new Blogus_Range_Control( $wp_customize, 'blogus_slider_title_font_size', array(
+    'label'       => esc_html__('Slider title font Size', 'blogus'),
+    'section'     => 'frontpage_main_banner_section_settings',
+    'media_query' => true,
+    'size_unit'   => array( 'px', 'em', 'rem' ),
+    'input_attr'  => array('min'  => 0,'max'  => 200,'step' => 1,),
+)));
 
 $wp_customize->add_setting('slider_meta_enable',
     array(
@@ -146,7 +143,7 @@ $wp_customize->add_setting('slider_meta_enable',
         'sanitize_callback' => 'blogus_sanitize_checkbox',
     )
 );
-$wp_customize->add_control(new blogus_Toggle_Control( $wp_customize, 'slider_meta_enable', 
+$wp_customize->add_control(new Blogus_Toggle_Control( $wp_customize, 'slider_meta_enable', 
     array(
         'label' => esc_html__('Hide / Show Meta', 'blogus'),
         'type' => 'toggle',
